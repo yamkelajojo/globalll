@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { X } from '@phosphor-icons/react';
+import { X } from './icons';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 

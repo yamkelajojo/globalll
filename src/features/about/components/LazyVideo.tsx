@@ -1,4 +1,4 @@
-import { Play } from '@phosphor-icons/react';
+import { Play } from '@/components/ui/icons';
 import { useState } from 'react';
 import type { MediaContent } from '@/db/schema';
 import { Badge } from '@/components/ui/badge';

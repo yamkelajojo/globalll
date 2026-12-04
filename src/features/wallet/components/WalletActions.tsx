@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowsLeftRight } from '@phosphor-icons/react';
+import { ArrowsLeftRight } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useWalletStore, type ConvertDirection } from '@/app/stores/walletStore';

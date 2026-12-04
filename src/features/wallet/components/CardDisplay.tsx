@@ -1,4 +1,4 @@
-import { Snowflake } from '@phosphor-icons/react';
+import { Snowflake } from '@/components/ui/icons';
 import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Card } from '@/db/schema';
 import { cn } from '@/lib/utils/cn';

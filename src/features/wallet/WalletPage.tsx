@@ -1,4 +1,4 @@
-import { ArrowsLeftRight, ArrowUpRight, CloudArrowDown, Plus, Wallet as WalletIcon } from '@phosphor-icons/react';
+import { ArrowsLeftRight, ArrowUpRight, CloudArrowDown, Plus, Wallet as WalletIcon } from '@/components/ui/icons';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthStore } from '@/app/stores/authStore';
 import { useWallet, useWalletStore } from '@/app/stores/walletStore';

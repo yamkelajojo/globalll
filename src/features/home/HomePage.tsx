@@ -1,5 +1,5 @@
-import { ArrowRight, Bank, GlobeHemisphereWest, HandCoins, Users } from '@phosphor-icons/react';
-import type { Icon } from '@phosphor-icons/react';
+import { ArrowRight, Bank, GlobeHemisphereWest, HandCoins, Users } from '@/components/ui/icons';
+import type { Icon } from '@/components/ui/icons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useAuthStore } from '@/app/stores/authStore';

@@ -1,4 +1,4 @@
-import { ArrowsLeftRight, ArrowUpRight, Clock, Plus, SealCheck, ShieldWarning } from '@phosphor-icons/react';
+import { ArrowsLeftRight, ArrowUpRight, Clock, Plus, SealCheck, ShieldWarning } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useAuthStore } from '@/app/stores/authStore';

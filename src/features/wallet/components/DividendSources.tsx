@@ -1,4 +1,4 @@
-import { CaretRight, PiggyBank } from '@phosphor-icons/react';
+import { CaretRight, PiggyBank } from '@/components/ui/icons';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/feedback';

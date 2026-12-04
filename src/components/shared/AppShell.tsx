@@ -1,4 +1,4 @@
-import { SignOut } from '@phosphor-icons/react';
+import { SignOut } from '@/components/ui/icons';
 import { Suspense, useEffect } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import { useAuthStore, waitForAuthHydration } from '@/app/stores/authStore';

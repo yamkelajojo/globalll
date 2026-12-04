@@ -1,5 +1,5 @@
-import { CheckCircle, Info, Warning } from '@phosphor-icons/react';
-import type { Icon } from '@phosphor-icons/react';
+import { CheckCircle, Info, Warning } from './icons';
+import type { Icon } from './icons';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 

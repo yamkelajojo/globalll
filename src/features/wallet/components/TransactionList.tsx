@@ -1,5 +1,5 @@
-import { ArrowDownLeft, ArrowUpRight, ArrowsClockwise, CaretLeft, CaretRight, Coins, ArrowsLeftRight } from '@phosphor-icons/react';
-import type { Icon } from '@phosphor-icons/react';
+import { ArrowDownLeft, ArrowUpRight, ArrowsClockwise, CaretLeft, CaretRight, Coins, ArrowsLeftRight } from '@/components/ui/icons';
+import type { Icon } from '@/components/ui/icons';
 import type { Transaction, TransactionType } from '@/db/schema';
 import { Badge, StatusPill } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

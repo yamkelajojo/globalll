@@ -1,4 +1,4 @@
-import { Compass } from '@phosphor-icons/react';
+import { Compass } from '@/components/ui/icons';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 

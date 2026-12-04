@@ -1,5 +1,5 @@
-import { Coins, Gear, House, SquaresFour, Wallet } from '@phosphor-icons/react';
-import type { Icon } from '@phosphor-icons/react';
+import { Coins, Gear, House, SquaresFour, Wallet } from '@/components/ui/icons';
+import type { Icon } from '@/components/ui/icons';
 
 export interface NavItem {
   to: string;

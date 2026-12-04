@@ -1,4 +1,4 @@
-import { BookOpen, Plant, Scales, Users } from '@phosphor-icons/react';
+import { BookOpen, Plant, Scales, Users } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';

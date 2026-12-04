@@ -1,4 +1,4 @@
-import { Eye, EyeSlash } from '@phosphor-icons/react';
+import { Eye, EyeSlash } from './icons';
 import { useId, useState, type ComponentPropsWithoutRef, type Ref } from 'react';
 import { cn } from '@/lib/utils/cn';
 

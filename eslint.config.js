@@ -42,9 +42,20 @@ export default tseslint.config(
               message:
                 'Components and hooks must never import from src/db/seeds/. Use typed services instead.',
             },
+            {
+              group: ['@phosphor-icons/react', '@phosphor-icons/react/*'],
+              message:
+                'Import icons from @/components/ui/icons so only the used glyphs are bundled and weight choices stay consistent.',
+            },
           ],
         },
       ],
+    },
+  },
+  {
+    files: ['src/components/ui/icons.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
     },
   },
 );

@@ -1,4 +1,4 @@
-import { Eye, EyeSlash, TrendUp } from '@phosphor-icons/react';
+import { Eye, EyeSlash, TrendUp } from '@/components/ui/icons';
 import type { GgpCents } from '@/db/schema';
 import { formatGGP } from '@/lib/utils/money';
 
