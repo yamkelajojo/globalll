@@ -1,5 +1,5 @@
 import { Snowflake } from '@/components/ui/icons';
-import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useCallback, useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Card } from '@/db/schema';
 import { cn } from '@/lib/utils/cn';
 import './CardDisplay.css';
@@ -45,7 +45,6 @@ export interface CardDisplayProps {
 
 export const CardDisplay = ({ card, className, onSelect, selected = false }: CardDisplayProps) => {
   const surfaceRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const interactive = onSelect !== undefined;
   const label = `GGP ${card.type} card ending ${card.last4}`;
 
@@ -63,11 +62,13 @@ export const CardDisplay = ({ card, className, onSelect, selected = false }: Car
     const rect = node.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: Number(x.toFixed(3)), y: Number(y.toFixed(3)) });
+    node.style.setProperty('--tilt-x', x.toFixed(3));
+    node.style.setProperty('--tilt-y', y.toFixed(3));
   }, []);
 
-  const resetTilt = useCallback(() => {
-    setTilt({ x: 0, y: 0 });
+  const resetTilt = useCallback((event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0');
+    event.currentTarget.style.setProperty('--tilt-y', '0');
   }, []);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
@@ -80,11 +81,6 @@ export const CardDisplay = ({ card, className, onSelect, selected = false }: Car
     }
   };
 
-  const tiltStyle = {
-    ['--tilt-x' as string]: String(tilt.x),
-    ['--tilt-y' as string]: String(tilt.y),
-  } satisfies CSSProperties;
-
   return (
     <div
       ref={surfaceRef}
@@ -95,7 +91,6 @@ export const CardDisplay = ({ card, className, onSelect, selected = false }: Car
       data-selected={selected}
       data-tilt={!interactive}
       className={cn('ggp-card', className)}
-      style={interactive ? undefined : tiltStyle}
       role={interactive ? 'button' : 'group'}
       aria-label={interactive ? `${label}, ${card.status}` : `${label}, ${card.status}`}
       tabIndex={interactive ? 0 : undefined}

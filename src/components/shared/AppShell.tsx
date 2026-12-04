@@ -1,18 +1,19 @@
 import { SignOut } from '@/components/ui/icons';
 import { Suspense, useEffect } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuthStore, waitForAuthHydration } from '@/app/stores/authStore';
 import { Button } from '@/components/ui/button';
+import { ScreenTransition } from '@/motion/ScreenTransition';
+import { SkeletonPulse } from '@/motion/SkeletonPulse';
 import { prefetchProps } from '@/lib/hooks/usePrefetchRoutes';
 import { cn } from '@/lib/utils/cn';
 import { BrandMark } from './BrandMark';
 import { tabBarItems, visibleNavItems } from './navigation';
 
 const PageFallback = () => (
-  <div role="status" aria-live="polite" className="mx-auto flex w-full max-w-[var(--layout-max)] flex-col gap-3 px-4 py-12">
-    <span className="sr-only">Loading page</span>
-    <div className="h-8 w-2/3 animate-pulse rounded-[var(--r-control)] bg-[var(--color-surface-sunken)]" />
-    <div className="h-32 w-full animate-pulse rounded-[var(--r-card)] bg-[var(--color-surface-sunken)]" />
+  <div className="mx-auto flex w-full max-w-[var(--layout-max)] flex-col gap-3 px-4 py-12">
+    <SkeletonPulse className="h-8 w-2/3" label="Loading page" />
+    <SkeletonPulse className="h-32 w-full rounded-[var(--r-card)]" />
   </div>
 );
 
@@ -29,6 +30,7 @@ export const AppShell = () => {
   const status = useAuthStore((state) => state.status);
   const signOut = useAuthStore((state) => state.signOut);
   const navigate = useNavigate();
+  const location = useLocation();
   const isAuthenticated = status === 'authenticated' && user !== null;
 
   useEffect(() => {
@@ -113,7 +115,9 @@ export const AppShell = () => {
 
       <main id="main-content" className="flex-1 pb-[calc(var(--tabbar-height)+var(--space-4))] md:pb-0">
         <Suspense fallback={<PageFallback />}>
-          <Outlet />
+          <ScreenTransition routeKey={location.pathname}>
+            <Outlet />
+          </ScreenTransition>
         </Suspense>
       </main>
 

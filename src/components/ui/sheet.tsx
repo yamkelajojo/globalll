@@ -22,7 +22,7 @@ const sizeClasses = {
 export const Sheet = ({ open, onOpenChange, title, description, children, footer, size = 'md' }: SheetProps) => (
   <Dialog.Root open={open} onOpenChange={onOpenChange}>
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgb(0_0_0_/_0.32)] backdrop-blur-[2px] data-[state=open]:animate-in" />
+      <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgb(0_0_0_/_0.32)] backdrop-blur-[2px]" />
       <Dialog.Content
         className={cn(
           'fixed inset-x-0 bottom-0 z-50 w-full rounded-t-[var(--r-sheet)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-overlay)] focus:outline-none',

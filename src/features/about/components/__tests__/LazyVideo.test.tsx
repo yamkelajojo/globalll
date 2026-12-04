@@ -77,6 +77,43 @@ describe('LazyVideo', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/cannot be embedded/i);
   });
 
+  it('cross-fades the player in without moving the reserved box', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<LazyVideo media={youtube} />);
+    const frame = container.querySelector('[data-video-frame]');
+    expect(frame).toHaveAttribute('data-video-state', 'poster');
+
+    await user.click(screen.getByRole('button', { name: /play/i }));
+
+    expect(frame).toHaveAttribute('data-video-state', 'playing');
+    const player = container.querySelector('[data-media-enter]');
+    expect(player).not.toBeNull();
+    expect(player).toHaveAttribute('data-motion', 'motion');
+    expect(frame?.className).toContain('aspect-video');
+  });
+
+  it('skips the cross-fade when reduced motion is requested', async () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      configurable: true,
+      value: (query: string) => ({
+        matches: query.includes('prefers-reduced-motion'),
+        media: query,
+        onchange: null,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+        addListener: () => undefined,
+        removeListener: () => undefined,
+        dispatchEvent: () => false,
+      }),
+    });
+
+    const user = userEvent.setup();
+    const { container } = render(<LazyVideo media={youtube} />);
+    await user.click(screen.getByRole('button', { name: /play/i }));
+    expect(container.querySelector('[data-media-enter]')).toHaveAttribute('data-motion', 'reduced');
+  });
+
   it('loads on keyboard activation', async () => {
     const user = userEvent.setup();
     const { container } = render(<LazyVideo media={youtube} />);

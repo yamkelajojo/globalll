@@ -3,8 +3,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuthStore } from '@/app/stores/authStore';
 import { useWallet, useWalletStore } from '@/app/stores/walletStore';
 import { Button } from '@/components/ui/button';
+import { SkeletonPulse } from '@/motion/SkeletonPulse';
+import { EnterTransition } from '@/motion/EnterTransition';
+import { FocusLift } from '@/motion/FocusLift';
+import { PressableScale } from '@/motion/PressableScale';
+import { scale } from '@/design/motion';
 import { Alert, EmptyState } from '@/components/ui/feedback';
-import { Sheet } from '@/components/ui/sheet';
+import { SheetSpring } from '@/motion/SheetSpring';
 import { exchangeRateService } from '@/features/content/services/exchangeRateService';
 import { holdingService, type PortfolioPoint, type PortfolioRangeDays } from '@/features/portfolio/services/holdingService';
 import { formatFiat } from '@/lib/utils/money';
@@ -103,11 +108,8 @@ export const WalletPage = () => {
   if (status === 'pending' && wallet === null) {
     return (
       <div className="mx-auto flex w-full max-w-[var(--layout-max)] flex-col gap-4 px-4 py-10 md:px-6">
-        <span role="status" className="sr-only">
-          Loading your wallet
-        </span>
-        <div className="h-40 animate-pulse rounded-[var(--r-panel)] bg-[var(--color-surface-sunken)]" />
-        <div className="h-64 animate-pulse rounded-[var(--r-card)] bg-[var(--color-surface-sunken)]" />
+        <SkeletonPulse className="h-40 rounded-[var(--r-panel)]" label="Loading your wallet" />
+        <SkeletonPulse className="h-64 rounded-[var(--r-card)]" />
       </div>
     );
   }
@@ -145,6 +147,7 @@ export const WalletPage = () => {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <div className="flex flex-col gap-6">
+          <EnterTransition>
           <BalanceCard
             balanceGgpCents={wallet.balanceGgpCents}
             fiatLabel={fiatLabel === '' ? '—' : fiatLabel}
@@ -153,20 +156,20 @@ export const WalletPage = () => {
             visible={balanceVisible}
             onToggleVisibility={toggleBalance}
           />
+          </EnterTransition>
 
           <section aria-label="Wallet actions" className="grid grid-cols-4 gap-2">
             {ACTIONS.map((action) => (
-              <button
+              <PressableScale
                 key={action.key}
-                type="button"
                 onClick={() => {
                   setSheet(action.key);
                 }}
-                className="flex flex-col items-center gap-2 rounded-[var(--r-control)] border border-[var(--color-hairline)] bg-[var(--color-surface)] px-2 py-4 text-xs font-medium shadow-[var(--shadow-card)] hover:bg-[var(--color-surface-sunken)]"
+                className="flex flex-col items-center justify-center gap-2 rounded-[var(--r-control)] border border-[var(--color-hairline)] bg-[var(--color-surface)] px-2 py-4 text-xs font-medium shadow-[var(--shadow-card)] hover:bg-[var(--color-surface-sunken)]"
               >
                 <action.icon aria-hidden="true" className="size-5 text-[var(--color-accent)]" />
                 {action.label}
-              </button>
+              </PressableScale>
             ))}
           </section>
 
@@ -197,7 +200,13 @@ export const WalletPage = () => {
               />
             ) : (
               <>
-                {activeCard !== null ? <CardDisplay card={activeCard} /> : null}
+                {activeCard !== null ? (
+                  <EnterTransition key={activeCard.id} lift={0} fromScale={scale.cardFrom}>
+                    <FocusLift>
+                      <CardDisplay card={activeCard} />
+                    </FocusLift>
+                  </EnterTransition>
+                ) : null}
                 <div className="flex flex-wrap gap-2">
                   {cards.map((card) => (
                     <Button
@@ -228,7 +237,7 @@ export const WalletPage = () => {
       <TopUpSheet open={sheet === 'topup'} onOpenChange={closeSheet} />
       <ConvertSheet open={sheet === 'convert'} onOpenChange={closeSheet} />
 
-      <Sheet
+      <SheetSpring
         open={sheet === 'receive'}
         onOpenChange={closeSheet}
         title="Receive GGP"
@@ -246,7 +255,7 @@ export const WalletPage = () => {
             Account reference: {wallet.id} · {cards.length} card{cards.length === 1 ? '' : 's'} linked
           </p>
         </div>
-      </Sheet>
+      </SheetSpring>
 
       <p className="sr-only" aria-live="polite">
         {filteredTransactions.length} transactions match the current filter.

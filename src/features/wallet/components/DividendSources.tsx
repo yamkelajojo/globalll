@@ -2,7 +2,7 @@ import { CaretRight, PiggyBank } from '@/components/ui/icons';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/feedback';
-import { Sheet } from '@/components/ui/sheet';
+import { SheetSpring } from '@/motion/SheetSpring';
 import type { DividendSource } from '@/features/portfolio/services/dividendService';
 import { formatFullDate } from '@/lib/utils/dates';
 import { formatGGP } from '@/lib/utils/money';
@@ -74,7 +74,7 @@ export const DividendSources = ({ sources }: DividendSourcesProps) => {
         </ul>
       )}
 
-      <Sheet
+      <SheetSpring
         open={active !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -110,7 +110,7 @@ export const DividendSources = ({ sources }: DividendSourcesProps) => {
             </div>
           </dl>
         ) : null}
-      </Sheet>
+      </SheetSpring>
     </section>
   );
 };

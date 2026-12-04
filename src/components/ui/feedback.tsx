@@ -2,6 +2,8 @@ import { CheckCircle, Info, Warning } from './icons';
 import type { Icon } from './icons';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
+import { motion } from '@/design/motion';
+import { useReducedMotion } from '@/motion/useReducedMotion';
 
 export type AlertTone = 'info' | 'success' | 'error';
 
@@ -25,17 +27,31 @@ const alertIcons: Readonly<Record<AlertTone, Icon>> = {
 
 export const Alert = ({ tone, children, className }: AlertProps) => {
   const Icon = alertIcons[tone];
+  const reduced = useReducedMotion();
+
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
       aria-live={tone === 'error' ? 'assertive' : 'polite'}
+      data-motion={reduced ? 'reduced' : 'motion'}
       className={cn(
-        'flex items-start gap-2.5 rounded-[var(--r-control)] px-4 py-3 text-sm',
+        'motion-feedback flex items-start gap-2.5 rounded-[var(--r-control)] px-4 py-3 text-sm',
         alertStyles[tone],
         className,
       )}
+      style={{
+        ['--feedback-duration' as string]: `${motion.enter.durationMs}ms`,
+        ['--feedback-easing' as string]: motion.enter.easing,
+        ['--feedback-pop-duration' as string]: `${motion.emphasis.durationMs}ms`,
+        ['--feedback-pop-easing' as string]: motion.emphasis.easing,
+      }}
     >
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" weight="fill" />
+      <Icon
+        aria-hidden="true"
+        className="mt-0.5 size-4 shrink-0"
+        weight="fill"
+        data-feedback-icon={tone === 'success' ? 'pop' : 'static'}
+      />
       <div className="flex flex-col gap-0.5">{children}</div>
     </div>
   );

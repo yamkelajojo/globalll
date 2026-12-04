@@ -1,6 +1,7 @@
 import { Eye, EyeSlash, TrendUp } from '@/components/ui/icons';
 import type { GgpCents } from '@/db/schema';
 import { formatGGP } from '@/lib/utils/money';
+import { SharedBalanceCard } from '@/motion/SharedBalanceCard';
 
 export interface BalanceCardProps {
   balanceGgpCents: GgpCents;
@@ -27,9 +28,11 @@ export const BalanceCard = ({
         <h2 id="balance-heading" className="text-sm font-medium tracking-[0.12em] text-[var(--color-text-tertiary)] uppercase">
           Available balance
         </h2>
-        <p className="font-numeric text-4xl font-semibold text-[var(--color-text-primary)] md:text-5xl" aria-live="polite">
-          {visible ? formatGGP(balanceGgpCents) : MASK}
-        </p>
+        <SharedBalanceCard
+          amountLabel={visible ? formatGGP(balanceGgpCents) : MASK}
+          label={"Available balance"}
+          className="text-4xl font-semibold text-[var(--color-text-primary)] md:text-5xl"
+        />
         <p className="font-numeric text-sm text-[var(--color-text-secondary)]">
           {visible ? `≈ ${fiatLabel}` : '≈ ••••'}
         </p>

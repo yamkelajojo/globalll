@@ -1,0 +1,331 @@
+.motion-pressable {
+  transition: transform var(--press-duration, 160ms) var(--press-easing, cubic-bezier(0.32, 0.72, 0, 1));
+  will-change: transform;
+}
+
+.motion-pressable[data-pressed='true'] {
+  transform: scale(var(--press-scale, 0.96));
+}
+
+.motion-pressable[data-motion='reduced'] {
+  transition: none;
+  will-change: auto;
+}
+
+.motion-pressable[data-motion='reduced'][data-pressed='true'] {
+  opacity: 0.72;
+}
+
+.motion-enter {
+  animation: motion-enter-in var(--enter-duration, 350ms) var(--enter-easing, cubic-bezier(0.16, 1, 0.3, 1))
+    var(--enter-delay, 0ms) both;
+}
+
+.motion-enter[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-enter-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-lift, 10px)) scale(var(--enter-scale, 0.98));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motion-stagger__item {
+  animation: motion-stagger-in var(--stagger-duration, 350ms) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1))
+    var(--stagger-delay, 0ms) both;
+}
+
+.motion-stagger__item[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motion-skeleton {
+  background-color: var(--color-surface-sunken);
+  border-radius: var(--r-control);
+  animation: motion-skeleton-pulse 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+.motion-skeleton[data-motion='reduced'] {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes motion-skeleton-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: var(--skeleton-min-opacity, 0.5);
+  }
+}
+
+.motion-focus-lift {
+  transition:
+    transform var(--focus-duration, 250ms) var(--focus-easing, cubic-bezier(0.65, 0, 0.35, 1)),
+    box-shadow var(--focus-duration, 250ms) var(--focus-easing, cubic-bezier(0.65, 0, 0.35, 1));
+}
+
+.motion-focus-lift[data-focused='true'] {
+  transform: translateY(calc(var(--focus-lift, 4px) * -1)) scale(var(--focus-scale, 1.02));
+}
+
+.motion-focus-lift[data-motion='reduced'] {
+  transition: none;
+}
+
+.motion-focus-lift[data-motion='reduced'][data-focused='true'] {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter {
+    transition: opacity 180ms linear;
+    transform: none;
+  }
+
+  .motion-stagger__item,
+  .motion-skeleton {
+    animation: none;
+  }
+
+  .motion-stagger__item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion-pressable,
+  .motion-focus-lift {
+    transition: none;
+    will-change: auto;
+  }
+
+  .motion-pressable[data-pressed='true'],
+  .motion-focus-lift[data-focused='true'] {
+    transform: none;
+  }
+}
+
+.motion-sheet-overlay[data-motion='motion'] {
+  animation: motion-sheet-fade-in var(--sheet-opacity-duration, 250ms) var(--sheet-opacity-easing, cubic-bezier(0.65, 0, 0.35, 1))
+    both;
+}
+
+.motion-sheet-overlay[data-motion='motion'][data-state='closed'] {
+  animation-name: motion-sheet-fade-out;
+}
+
+.motion-sheet-panel[data-motion='motion'] {
+  animation: motion-sheet-rise var(--sheet-duration, 320ms) var(--sheet-easing, cubic-bezier(0.32, 0.72, 0, 1)) both;
+}
+
+.motion-sheet-panel[data-motion='motion'][data-state='closed'] {
+  animation-name: motion-sheet-fall;
+}
+
+.motion-sheet-overlay[data-motion='reduced'],
+.motion-sheet-panel[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-sheet-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-sheet-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-sheet-fall {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-sheet-overlay,
+  .motion-sheet-panel {
+    animation: none;
+  }
+}
+
+.motion-screen {
+  animation: motion-screen-in var(--screen-duration, 250ms) var(--screen-easing, cubic-bezier(0.32, 0.72, 0, 1)) both;
+}
+
+.motion-screen[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-screen-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Cross-fades a player in on top of its poster box. Opacity only: the 16:9 box
+ * is already reserved, so nothing reflows when the media arrives.
+ */
+.motion-media-enter {
+  animation: motion-media-in var(--media-duration, 350ms) var(--media-easing, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.motion-media-enter[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-media-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Feedback entrance: an error or success message lands with a short lift so it
+ * is noticed, and its confirmation icon gives one small pop. Both are
+ * transform/opacity only, and both are off under reduced motion so the live
+ * region text arrives instantly for screen readers.
+ */
+.motion-feedback {
+  animation: motion-feedback-in var(--feedback-duration, 350ms) var(--feedback-easing, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.motion-feedback[data-motion='reduced'] {
+  animation: none;
+}
+
+.motion-feedback [data-feedback-icon='pop'] {
+  animation: motion-feedback-pop var(--feedback-pop-duration, 400ms)
+    var(--feedback-pop-easing, cubic-bezier(0.32, 0.72, 0, 1)) 80ms both;
+}
+
+.motion-feedback[data-motion='reduced'] [data-feedback-icon='pop'] {
+  animation: none;
+}
+
+@keyframes motion-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes motion-feedback-pop {
+  from {
+    transform: scale(0.6);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.motion-exit[data-state='closing'] {
+  animation: motion-exit-out var(--exit-duration, 180ms) var(--exit-easing, cubic-bezier(0.4, 0, 1, 1)) both;
+  pointer-events: none;
+}
+
+.motion-exit[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-exit-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/*
+ * Balance continuity: the figure re-settles when its value changes. The
+ * view-transition-name lives on the element so navigation morphs the same
+ * element instead of cross-fading two copies.
+ */
+.motion-balance[data-balance-changed='true'] {
+  animation: motion-balance-settle var(--balance-duration, 400ms)
+    var(--balance-easing, cubic-bezier(0.32, 0.72, 0, 1)) both;
+}
+
+.motion-balance[data-motion='reduced'] {
+  animation: none;
+}
+
+@keyframes motion-balance-settle {
+  from {
+    opacity: 0.4;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

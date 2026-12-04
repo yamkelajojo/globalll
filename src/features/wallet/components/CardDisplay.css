@@ -22,9 +22,7 @@
     0 1px 1px rgba(0, 0, 0, 0.18),
     0 18px 40px -18px rgba(0, 0, 0, 0.55);
   transform-style: preserve-3d;
-  transition:
-    transform var(--duration-slow) var(--ease-standard),
-    box-shadow var(--duration-slow) var(--ease-standard);
+  transition: transform var(--card-motion-duration, 320ms) var(--card-motion-easing, cubic-bezier(0.32, 0.72, 0, 1));
   will-change: transform;
 }
 
@@ -304,6 +302,7 @@
   box-shadow:
     0 2px 2px rgba(0, 0, 0, 0.2),
     0 28px 60px -22px rgba(0, 0, 0, 0.6);
+  outline: none;
 }
 
 .ggp-card[data-selected='true'] {

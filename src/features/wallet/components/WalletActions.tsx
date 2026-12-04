@@ -7,7 +7,7 @@ import { exchangeRateService } from '@/features/content/services/exchangeRateSer
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/feedback';
 import { SelectField, TextField } from '@/components/ui/field';
-import { Sheet } from '@/components/ui/sheet';
+import { SheetSpring } from '@/motion/SheetSpring';
 import { FIAT_CODES, convertSchema, parseGgpAmountToCents, topupSchema, transferSchema, type ConvertValues, type TopupValues, type TransferValues } from '@/lib/validation/schemas';
 import { formatGGP } from '@/lib/utils/money';
 
@@ -55,7 +55,7 @@ export const SendSheet = ({ open, onOpenChange }: SheetShellProps) => {
   });
 
   return (
-    <Sheet
+    <SheetSpring
       open={open}
       onOpenChange={onOpenChange}
       title="Send GGP"
@@ -88,7 +88,7 @@ export const SendSheet = ({ open, onOpenChange }: SheetShellProps) => {
           Send GGP
         </Button>
       </form>
-    </Sheet>
+    </SheetSpring>
   );
 };
 
@@ -124,7 +124,7 @@ export const TopUpSheet = ({ open, onOpenChange }: SheetShellProps) => {
   });
 
   return (
-    <Sheet
+    <SheetSpring
       open={open}
       onOpenChange={onOpenChange}
       title="Top up your wallet"
@@ -158,7 +158,7 @@ export const TopUpSheet = ({ open, onOpenChange }: SheetShellProps) => {
           Add funds
         </Button>
       </form>
-    </Sheet>
+    </SheetSpring>
   );
 };
 
@@ -211,7 +211,7 @@ export const ConvertSheet = ({ open, onOpenChange }: SheetShellProps) => {
   });
 
   return (
-    <Sheet
+    <SheetSpring
       open={open}
       onOpenChange={onOpenChange}
       title="Convert currency"
@@ -269,6 +269,6 @@ export const ConvertSheet = ({ open, onOpenChange }: SheetShellProps) => {
           Convert
         </Button>
       </form>
-    </Sheet>
+    </SheetSpring>
   );
 };

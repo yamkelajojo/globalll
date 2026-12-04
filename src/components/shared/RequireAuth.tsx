@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { useAuthStore, waitForAuthHydration } from '@/app/stores/authStore';
+import { SkeletonPulse } from '@/motion/SkeletonPulse';
 
 export const RequireAuth = () => {
   const status = useAuthStore((state) => state.status);
@@ -27,10 +28,9 @@ export const RequireAuth = () => {
 
   if (!hydrated || status === 'idle' || status === 'pending') {
     return (
-      <div role="status" className="mx-auto flex w-full max-w-[var(--layout-max)] flex-col gap-3 px-4 py-16">
-        <span className="sr-only">Checking your session</span>
-        <div className="h-6 w-40 animate-pulse rounded-[var(--r-pill)] bg-[var(--color-surface-sunken)]" />
-        <div className="h-40 w-full animate-pulse rounded-[var(--r-card)] bg-[var(--color-surface-sunken)]" />
+      <div className="mx-auto flex w-full max-w-[var(--layout-max)] flex-col gap-3 px-4 py-16">
+        <SkeletonPulse className="h-6 w-40 rounded-[var(--r-pill)]" label="Checking your session" />
+        <SkeletonPulse className="h-40 w-full rounded-[var(--r-card)]" />
       </div>
     );
   }

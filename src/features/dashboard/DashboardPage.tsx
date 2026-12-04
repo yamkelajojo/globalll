@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { exchangeRateService } from '@/features/content/services/exchangeRateService';
 import { formatDayMonth } from '@/lib/utils/dates';
 import { formatFiat, formatGGP } from '@/lib/utils/money';
+import { SharedBalanceCard } from '@/motion/SharedBalanceCard';
+import { StaggeredList } from '@/motion/StaggeredList';
 
 const RECENT_LIMIT = 5;
 
@@ -109,9 +111,11 @@ export const DashboardPage = () => {
       >
         <div>
           <h2 className="text-sm tracking-[0.12em] text-[var(--color-text-tertiary)] uppercase">Available</h2>
-          <p className="font-numeric mt-1 text-3xl font-semibold">
-            {wallet === null ? '—' : formatGGP(wallet.balanceGgpCents)}
-          </p>
+          <SharedBalanceCard
+            amountLabel={wallet === null ? '—' : formatGGP(wallet.balanceGgpCents)}
+            label="Available balance"
+            className="mt-1 block text-3xl font-semibold"
+          />
           <p className="font-numeric text-sm text-[var(--color-text-secondary)]">
             {fiatLabel === '' ? '—' : `≈ ${fiatLabel}`}
           </p>
@@ -155,9 +159,14 @@ export const DashboardPage = () => {
               View all activity
             </Link>
           </div>
-          <ul className="divide-y divide-[var(--color-hairline)]">
-            {recent.map((transaction) => (
-              <li key={transaction.id} className="flex items-center justify-between gap-3 px-5 py-3.5">
+          <StaggeredList
+            ariaLabel="Recent activity"
+            items={recent}
+            className="divide-y divide-[var(--color-hairline)]"
+            itemClassName="flex items-center justify-between gap-3 px-5 py-3.5"
+            keyOf={(transaction) => transaction.id}
+            renderItem={(transaction) => (
+              <>
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-sm text-[var(--color-text-primary)]">{transaction.description}</span>
                   <span className="text-xs text-[var(--color-text-tertiary)]">
@@ -172,12 +181,12 @@ export const DashboardPage = () => {
                   {transaction.amountGgpCents >= 0 ? '+' : '−'}
                   {formatGGP(Math.abs(transaction.amountGgpCents))}
                 </span>
-              </li>
-            ))}
-            {recent.length === 0 && status === 'ready' ? (
-              <li className="px-5 py-6 text-sm text-[var(--color-text-secondary)]">No activity yet.</li>
-            ) : null}
-          </ul>
+              </>
+            )}
+          />
+          {recent.length === 0 && status === 'ready' ? (
+            <p className="px-5 py-6 text-sm text-[var(--color-text-secondary)]">No activity yet.</p>
+          ) : null}
         </section>
 
         <section aria-label="Upcoming dividends" className="surface-card flex flex-col">

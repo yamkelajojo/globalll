@@ -2,6 +2,8 @@ import { Play } from '@/components/ui/icons';
 import { useState } from 'react';
 import type { MediaContent } from '@/db/schema';
 import { Badge } from '@/components/ui/badge';
+import { motion } from '@/design/motion';
+import { useReducedMotion } from '@/motion/useReducedMotion';
 
 const YOUTUBE_PATTERNS = [/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/, /youtube\.com\/embed\/([\w-]{6,})/];
 const VIMEO_PATTERN = /vimeo\.com\/(?:video\/)?(\d+)/;
@@ -40,6 +42,7 @@ export interface LazyVideoProps {
 export const LazyVideo = ({ media }: LazyVideoProps) => {
   const [src, setSrc] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const reducedMotion = useReducedMotion();
 
   const activate = (): void => {
     const embedUrl = toEmbedUrl(media.videoUrl);
@@ -55,6 +58,7 @@ export const LazyVideo = ({ media }: LazyVideoProps) => {
     <article className="flex flex-col gap-3">
       <div
         data-video-frame=""
+        data-video-state={src === null ? 'poster' : 'playing'}
         className="relative aspect-video w-full overflow-hidden rounded-[var(--r-card)] border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)]"
       >
         {src === null ? (
@@ -67,7 +71,7 @@ export const LazyVideo = ({ media }: LazyVideoProps) => {
               <button
                 type="button"
                 onClick={activate}
-                className="inline-flex items-center gap-2 rounded-[var(--r-pill)] bg-[var(--color-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-base)] hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-[var(--r-pill)] bg-[var(--color-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] shadow-[var(--shadow-card)]"
               >
                 <span className="grid size-7 place-items-center rounded-[var(--r-pill)] bg-[var(--color-accent)] text-[var(--color-text-inverse)]">
                   <Play aria-hidden="true" className="size-3.5 translate-x-px" weight="fill" />
@@ -80,15 +84,25 @@ export const LazyVideo = ({ media }: LazyVideoProps) => {
             </div>
           </>
         ) : (
-          <iframe
-            src={src}
-            title={media.title}
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="absolute inset-0 size-full border-0"
-          />
+          <div
+            data-media-enter=""
+            data-motion={reducedMotion ? 'reduced' : 'motion'}
+            className="motion-media-enter absolute inset-0"
+            style={{
+              ['--media-duration' as string]: `${motion.enter.durationMs}ms`,
+              ['--media-easing' as string]: motion.enter.easing,
+            }}
+          >
+            <iframe
+              src={src}
+              title={media.title}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="size-full border-0"
+            />
+          </div>
         )}
       </div>
 
