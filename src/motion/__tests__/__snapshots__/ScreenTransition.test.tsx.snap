@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ScreenTransition > reduced-motion snapshot is identical with the animation dropped 1`] = `"<div data-testid="screen-transition" data-route-key="/" data-motion="reduced" class="motion-screen" style="--screen-duration: 350ms; --screen-easing: cubic-bezier(0.65, 0, 0.35, 1);"><p>home screen</p></div>"`;

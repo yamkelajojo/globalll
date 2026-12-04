@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`reduced-motion snapshots > EnterTransition final styles are identical with motion disabled 1`] = `"<div data-motion="reduced" class="motion-enter" style="--enter-duration: 350ms; --enter-easing: cubic-bezier(0.16, 1, 0.3, 1); --enter-lift: 10px; --enter-delay: 0ms; --enter-scale: 0.98;"><p>Static</p></div>"`;
+
+exports[`reduced-motion snapshots > PressableScale final styles are identical with motion disabled 1`] = `"<button type="button" data-pressed="false" data-motion="reduced" class="motion-pressable" style="--press-scale: 1; --press-duration: 160ms; --press-easing: linear(0.000, 0.018, 0.064, 0.127, 0.199, 0.274, 0.348, 0.420, 0.488, 0.551, 0.608, 0.659, 0.705, 0.745, 0.781, 0.812, 0.839, 0.863, 0.883, 0.901, 0.916, 0.928, 0.940, 0.949, 0.957, 0.964, 0.969, 0.974, 0.978, 0.982, 0.985, 0.987, 0.989, 0.991, 0.993, 0.994, 0.995, 0.996, 0.996, 1.000);">Static</button>"`;
+
+exports[`reduced-motion snapshots > SkeletonPulse final styles are identical with motion disabled 1`] = `"<div aria-hidden="true" data-motion="reduced" class="motion-skeleton h-4" style="--skeleton-min-opacity: 0.5;"></div>"`;

@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`continuity reduced-motion snapshots > ExitTransition final styles are identical with motion disabled 1`] = `"<div><div data-state="open" data-motion="reduced" class="motion-exit" style="--exit-duration: 180ms; --exit-easing: cubic-bezier(0.7, 0, 0.84, 0);"><p>Static</p></div></div>"`;
+
+exports[`continuity reduced-motion snapshots > SharedBalanceCard final styles are identical with motion disabled 1`] = `"<span data-testid="shared-balance" data-continuity="balance" data-balance-changed="false" data-motion="reduced" aria-live="polite" class="motion-balance font-numeric" style="view-transition-name: ggp-balance; --balance-duration: 400ms; --balance-easing: linear(0.000, 0.019, 0.069, 0.141, 0.226, 0.318, 0.411, 0.503, 0.591, 0.671, 0.743, 0.806, 0.861, 0.907, 0.945, 0.976, 1.000, 1.018, 1.030, 1.039, 1.044, 1.046, 1.046, 1.044, 1.041, 1.037, 1.033, 1.029, 1.025, 1.021, 1.017, 1.013, 1.010, 1.008, 1.005, 1.003, 1.002, 1.000, 1.000, 1.000);">1,234.50 GGP</span>"`;
