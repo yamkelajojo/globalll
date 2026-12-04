@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react';
+import { Play } from '@phosphor-icons/react';
 import { useState } from 'react';
 import type { MediaContent } from '@/db/schema';
 import { Badge } from '@/components/ui/badge';
@@ -70,7 +70,7 @@ export const LazyVideo = ({ media }: LazyVideoProps) => {
                 className="inline-flex items-center gap-2 rounded-[var(--r-pill)] bg-[var(--color-surface)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-base)] hover:scale-[1.02]"
               >
                 <span className="grid size-7 place-items-center rounded-[var(--r-pill)] bg-[var(--color-accent)] text-[var(--color-text-inverse)]">
-                  <Play aria-hidden="true" className="size-3.5 translate-x-px" />
+                  <Play aria-hidden="true" className="size-3.5 translate-x-px" weight="fill" />
                 </span>
                 Play “{media.title}”
               </button>

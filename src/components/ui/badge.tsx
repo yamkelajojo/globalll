@@ -1,4 +1,5 @@
-import { Circle, CircleDashed, CircleCheck, TriangleAlert } from 'lucide-react';
+import { CheckCircle, Circle, CircleDashed, Warning } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -11,10 +12,10 @@ const toneStyles: Readonly<Record<StatusTone, string>> = {
   neutral: 'bg-[var(--color-neutral-chip)] text-[var(--color-text-secondary)]',
 };
 
-const toneIcons: Readonly<Record<StatusTone, typeof Circle>> = {
-  success: CircleCheck,
+const toneIcons: Readonly<Record<StatusTone, Icon>> = {
+  success: CheckCircle,
   warning: CircleDashed,
-  error: TriangleAlert,
+  error: Warning,
   neutral: Circle,
 };
 
@@ -35,7 +36,7 @@ export const StatusPill = ({ tone, children, className }: StatusPillProps) => {
         className,
       )}
     >
-      <Icon aria-hidden="true" className="size-3" strokeWidth={2.5} />
+      <Icon aria-hidden="true" className="size-3" weight="fill" />
       {children}
     </span>
   );

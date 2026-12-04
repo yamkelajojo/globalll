@@ -1,4 +1,4 @@
-import { LogOut } from 'lucide-react';
+import { SignOut } from '@phosphor-icons/react';
 import { Suspense, useEffect } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import { useAuthStore, waitForAuthHydration } from '@/app/stores/authStore';
@@ -90,7 +90,7 @@ export const AppShell = () => {
                   <span className="sr-only">Account settings for {user.displayName}</span>
                 </Link>
                 <Button variant="secondary" size="sm" onClick={() => void handleSignOut()}>
-                  <LogOut aria-hidden="true" className="size-4" />
+                  <SignOut aria-hidden="true" className="size-4" />
                   Sign out
                 </Button>
               </>
@@ -144,7 +144,7 @@ export const AppShell = () => {
               >
                 {({ isActive }) => (
                   <>
-                    <item.icon aria-hidden="true" className="size-5" strokeWidth={isActive ? 2.2 : 1.8} />
+                    <item.icon aria-hidden="true" className="size-5" weight={isActive ? 'fill' : 'regular'} />
                     {item.label}
                   </>
                 )}

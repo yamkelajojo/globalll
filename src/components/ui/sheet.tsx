@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { X } from 'lucide-react';
+import { X } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -48,7 +48,7 @@ export const Sheet = ({ open, onOpenChange, title, description, children, footer
               aria-label="Close"
               className="flex size-9 shrink-0 items-center justify-center rounded-[var(--r-pill)] text-[var(--color-text-secondary)] hover:bg-[var(--color-neutral-chip)]"
             >
-              <X aria-hidden="true" className="size-4" />
+              <X aria-hidden="true" className="size-4" weight="bold" />
             </button>
           </Dialog.Close>
         </div>

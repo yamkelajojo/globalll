@@ -1,4 +1,4 @@
-import { Snowflake } from 'lucide-react';
+import { Snowflake } from '@phosphor-icons/react';
 import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Card } from '@/db/schema';
 import { cn } from '@/lib/utils/cn';
@@ -117,7 +117,7 @@ export const CardDisplay = ({ card, className, onSelect, selected = false }: Car
 
       {card.status === 'frozen' ? (
         <p className="ggp-card__frozen">
-          <Snowflake aria-hidden="true" className="size-2.5" strokeWidth={3} />
+          <Snowflake aria-hidden="true" className="size-2.5" weight="bold" />
           Frozen
         </p>
       ) : null}

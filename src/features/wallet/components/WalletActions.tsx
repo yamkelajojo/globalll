@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeftRight } from 'lucide-react';
+import { ArrowsLeftRight } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useWalletStore, type ConvertDirection } from '@/app/stores/walletStore';
@@ -260,7 +260,7 @@ export const ConvertSheet = ({ open, onOpenChange }: SheetShellProps) => {
         />
 
         <p className="flex items-center gap-2 rounded-[var(--r-control)] bg-[var(--color-surface-sunken)] px-4 py-3 text-sm text-[var(--color-text-secondary)]">
-          <ArrowLeftRight aria-hidden="true" className="size-4" />
+          <ArrowsLeftRight aria-hidden="true" className="size-4" />
           {rate === null ? 'Loading rate…' : `1 GGP = ${rate.toFixed(3)} ${quote}`}
         </p>
 

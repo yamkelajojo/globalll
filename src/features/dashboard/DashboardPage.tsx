@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowUpRight, BadgeCheck, Clock, Plus, ShieldAlert } from 'lucide-react';
+import { ArrowsLeftRight, ArrowUpRight, Clock, Plus, SealCheck, ShieldWarning } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useAuthStore } from '@/app/stores/authStore';
@@ -25,7 +25,7 @@ const TYPE_LABELS = {
 const QUICK_ACTIONS = [
   { to: '/wallet', label: 'Send GGP', icon: ArrowUpRight },
   { to: '/wallet', label: 'Top up', icon: Plus },
-  { to: '/wallet', label: 'Convert', icon: ArrowLeftRight },
+  { to: '/wallet', label: 'Convert', icon: ArrowsLeftRight },
 ] as const;
 
 export const DashboardPage = () => {
@@ -92,12 +92,12 @@ export const DashboardPage = () => {
         </div>
         {kycVerified ? (
           <StatusPill tone="success">
-            <BadgeCheck aria-hidden="true" className="size-3" />
+            <SealCheck aria-hidden="true" className="size-3" weight="fill" />
             Identity verified
           </StatusPill>
         ) : (
           <StatusPill tone="warning">
-            <ShieldAlert aria-hidden="true" className="size-3" />
+            <ShieldWarning aria-hidden="true" className="size-3" weight="fill" />
             Verification pending
           </StatusPill>
         )}

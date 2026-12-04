@@ -1,4 +1,4 @@
-import { BookOpen, Scale, Sprout, Users } from 'lucide-react';
+import { BookOpen, Plant, Scales, Users } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';
@@ -18,12 +18,12 @@ const VALUES = [
   {
     title: 'Open ledgers',
     body: 'Every member can trace where capital went and how a dividend was calculated.',
-    icon: Scale,
+    icon: Scales,
   },
   {
     title: 'Local control',
     body: 'Companies are governed where they operate, not where the capital was raised.',
-    icon: Sprout,
+    icon: Plant,
   },
   {
     title: 'Shared upside',
@@ -131,7 +131,7 @@ export const AboutPage = () => {
                 aria-hidden="true"
                 className="grid size-10 place-items-center rounded-[var(--r-control)] bg-[var(--color-surface-sunken)]"
               >
-                <value.icon className="size-5" strokeWidth={1.8} />
+                <value.icon className="size-5" />
               </span>
               <h3 className="text-lg font-semibold">{value.title}</h3>
               <p className="text-sm text-[var(--color-text-secondary)]">{value.body}</p>

@@ -28,11 +28,11 @@ export default defineConfig({
           if (!id.includes('node_modules')) {
             return undefined;
           }
-          if (/react|react-dom|react-router/.test(id)) {
-            return 'react-vendor';
-          }
-          if (/@radix-ui|lucide-react|class-variance-authority|tailwind-merge|clsx/.test(id)) {
+          if (/@radix-ui|class-variance-authority|tailwind-merge|clsx/.test(id)) {
             return 'ui-vendor';
+          }
+          if (/[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)/.test(id)) {
+            return 'react-vendor';
           }
           if (/react-hook-form|@hookform|zod|zustand/.test(id)) {
             return 'form-vendor';

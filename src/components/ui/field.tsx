@@ -1,4 +1,4 @@
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeSlash } from '@phosphor-icons/react';
 import { useId, useState, type ComponentPropsWithoutRef, type Ref } from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -54,7 +54,7 @@ export const TextField = ({ label, name, hint, error, type = 'text', className, 
             className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-[var(--r-pill)] text-[var(--color-text-secondary)] hover:bg-[var(--color-neutral-chip)]"
           >
             {revealed ? (
-              <EyeOff aria-hidden="true" className="size-4" />
+              <EyeSlash aria-hidden="true" className="size-4" />
             ) : (
               <Eye aria-hidden="true" className="size-4" />
             )}

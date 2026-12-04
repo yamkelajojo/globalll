@@ -1,4 +1,4 @@
-import { Eye, EyeOff, TrendingUp } from 'lucide-react';
+import { Eye, EyeSlash, TrendUp } from '@phosphor-icons/react';
 import type { GgpCents } from '@/db/schema';
 import { formatGGP } from '@/lib/utils/money';
 
@@ -45,7 +45,7 @@ export const BalanceCard = ({
           {visible ? (
             <Eye aria-hidden="true" className="size-4" />
           ) : (
-            <EyeOff aria-hidden="true" className="size-4" />
+            <EyeSlash aria-hidden="true" className="size-4" />
           )}
         </button>
       ) : null}
@@ -61,7 +61,7 @@ export const BalanceCard = ({
       {totalEarnedGgpCents !== undefined ? (
         <div>
           <p className="flex items-center gap-1 text-xs tracking-[0.1em] text-[var(--color-text-tertiary)] uppercase">
-            <TrendingUp aria-hidden="true" className="size-3" />
+            <TrendUp aria-hidden="true" className="size-3" weight="bold" />
             Total earned
           </p>
           <p className="font-numeric text-base font-medium">

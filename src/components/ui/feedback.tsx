@@ -1,4 +1,5 @@
-import { CircleCheck, Info, TriangleAlert } from 'lucide-react';
+import { CheckCircle, Info, Warning } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -16,10 +17,10 @@ const alertStyles: Readonly<Record<AlertTone, string>> = {
   error: 'bg-[var(--color-error-soft)] text-[var(--color-error)]',
 };
 
-const alertIcons: Readonly<Record<AlertTone, typeof Info>> = {
+const alertIcons: Readonly<Record<AlertTone, Icon>> = {
   info: Info,
-  success: CircleCheck,
-  error: TriangleAlert,
+  success: CheckCircle,
+  error: Warning,
 };
 
 export const Alert = ({ tone, children, className }: AlertProps) => {
@@ -34,7 +35,7 @@ export const Alert = ({ tone, children, className }: AlertProps) => {
         className,
       )}
     >
-      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" weight="fill" />
       <div className="flex flex-col gap-0.5">{children}</div>
     </div>
   );

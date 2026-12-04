@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LogOut } from 'lucide-react';
+import { SignOut } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
@@ -211,7 +211,7 @@ export const SettingsPage = () => {
         </p>
         <div>
           <Button variant="danger" onClick={() => void handleSignOut()}>
-            <LogOut aria-hidden="true" className="size-4" />
+            <SignOut aria-hidden="true" className="size-4" />
             Sign out
           </Button>
         </div>

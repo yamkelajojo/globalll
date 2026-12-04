@@ -1,4 +1,4 @@
-import { Compass } from 'lucide-react';
+import { Compass } from '@phosphor-icons/react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 
@@ -8,7 +8,7 @@ export const NotFoundPage = () => (
       aria-hidden="true"
       className="grid size-14 place-items-center rounded-[var(--r-panel)] bg-[var(--color-surface)] text-[var(--color-accent)] shadow-[var(--shadow-card)]"
     >
-      <Compass className="size-6" strokeWidth={1.8} />
+      <Compass className="size-6" />
     </span>
     <p className="font-numeric text-sm tracking-[0.28em] text-[var(--color-text-tertiary)] uppercase">404</p>
     <h1 className="text-3xl">This page is off the map.</h1>

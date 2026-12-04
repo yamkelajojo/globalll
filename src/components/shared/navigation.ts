@@ -1,20 +1,20 @@
-import { Coins, Home, LayoutDashboard, Settings, Wallet } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Coins, Gear, House, SquaresFour, Wallet } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 
 export interface NavItem {
   to: string;
   label: string;
-  icon: LucideIcon;
+  icon: Icon;
   requiresAuth: boolean;
   primary: boolean;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { to: '/', label: 'Home', icon: Home, requiresAuth: false, primary: true },
+  { to: '/', label: 'Home', icon: House, requiresAuth: false, primary: true },
   { to: '/about', label: 'About', icon: Coins, requiresAuth: false, primary: true },
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, requiresAuth: true, primary: true },
+  { to: '/dashboard', label: 'Dashboard', icon: SquaresFour, requiresAuth: true, primary: true },
   { to: '/wallet', label: 'Wallet', icon: Wallet, requiresAuth: true, primary: true },
-  { to: '/settings', label: 'Settings', icon: Settings, requiresAuth: true, primary: false },
+  { to: '/settings', label: 'Settings', icon: Gear, requiresAuth: true, primary: false },
 ];
 
 export const visibleNavItems = (isAuthenticated: boolean): NavItem[] =>

@@ -1,4 +1,4 @@
-import { ChevronRight, PiggyBank } from 'lucide-react';
+import { CaretRight, PiggyBank } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/feedback';
@@ -66,7 +66,7 @@ export const DividendSources = ({ sources }: DividendSourcesProps) => {
                   <span className="font-numeric text-sm font-medium whitespace-nowrap">
                     {formatGGP(source.totalGgpCents)}
                   </span>
-                  <ChevronRight aria-hidden="true" className="size-4 text-[var(--color-text-tertiary)]" />
+                  <CaretRight aria-hidden="true" className="size-4 text-[var(--color-text-tertiary)]" weight="bold" />
                 </span>
               </button>
             </li>

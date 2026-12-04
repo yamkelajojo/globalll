@@ -1,4 +1,5 @@
-import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight, Coins, RefreshCw, Repeat } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, ArrowsClockwise, CaretLeft, CaretRight, Coins, ArrowsLeftRight } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 import type { Transaction, TransactionType } from '@/db/schema';
 import { Badge, StatusPill } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -17,12 +18,12 @@ const TYPE_LABELS: Readonly<Record<TransactionType, string>> = {
   withdrawal: 'Withdrawal',
 };
 
-const TYPE_ICONS: Readonly<Record<TransactionType, typeof Coins>> = {
+const TYPE_ICONS: Readonly<Record<TransactionType, Icon>> = {
   dividend: Coins,
   transfer_in: ArrowDownLeft,
   transfer_out: ArrowUpRight,
-  conversion_in: Repeat,
-  conversion_out: RefreshCw,
+  conversion_in: ArrowsLeftRight,
+  conversion_out: ArrowsClockwise,
   topup: ArrowDownLeft,
   withdrawal: ArrowUpRight,
 };
@@ -181,7 +182,7 @@ export const TransactionList = ({
         className="flex items-center justify-between gap-3 border-t border-[var(--color-hairline)] p-4"
       >
         <Button variant="secondary" size="sm" onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
-          <ChevronLeft aria-hidden="true" className="size-4" />
+          <CaretLeft aria-hidden="true" className="size-4" weight="bold" />
           Previous page
         </Button>
         <p aria-live="polite" className="font-numeric text-xs text-[var(--color-text-secondary)]">
@@ -189,7 +190,7 @@ export const TransactionList = ({
         </p>
         <Button variant="secondary" size="sm" onClick={() => onPageChange(page + 1)} disabled={page >= pageCount}>
           Next page
-          <ChevronRight aria-hidden="true" className="size-4" />
+          <CaretRight aria-hidden="true" className="size-4" weight="bold" />
         </Button>
       </nav>
     ) : null}

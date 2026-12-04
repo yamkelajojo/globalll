@@ -90,6 +90,7 @@ On rehydrate the persisted wallet and transactions are re-applied over the fresh
 
 - Semantic CSS custom properties in `src/lib/tokens.css` — `--color-bg`, `--color-surface`, `--color-text-primary`, `--color-accent: #0071e3`, etc. Components use tokens only; no raw greys or hex values.
 - Accent blue is reserved for interactive elements. Status is always colour **plus** an icon or text label.
+- Icons come from **Phosphor** (`@phosphor-icons/react`) — weights are chosen per context (`fill` for status and nav, `bold` for affordances, `regular` for inline marks). No Lucide icons remain.
 - Montserrat (headings) + Dosis (body), `font-display: swap`, 1.125 modular scale, 400 default weight, antialiased.
 - 8 px spacing scale, semantic radii (`--r-pill`, `--r-card`, `--r-panel`, `--r-sheet`), two-layer shadows.
 - All motion — including the card’s 3D hover tilt — is gated behind `prefers-reduced-motion: no-preference`.

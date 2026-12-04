@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowLeftRight, ArrowUpRight, Plus, Wallet as WalletIcon } from 'lucide-react';
+import { ArrowsLeftRight, ArrowUpRight, CloudArrowDown, Plus, Wallet as WalletIcon } from '@phosphor-icons/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthStore } from '@/app/stores/authStore';
 import { useWallet, useWalletStore } from '@/app/stores/walletStore';
@@ -19,8 +19,8 @@ type ActiveSheet = 'send' | 'receive' | 'convert' | 'topup' | null;
 
 const ACTIONS = [
   { key: 'send', label: 'Send', icon: ArrowUpRight },
-  { key: 'receive', label: 'Receive', icon: ArrowDownToLine },
-  { key: 'convert', label: 'Convert', icon: ArrowLeftRight },
+  { key: 'receive', label: 'Receive', icon: CloudArrowDown },
+  { key: 'convert', label: 'Convert', icon: ArrowsLeftRight },
   { key: 'topup', label: 'Top up', icon: Plus },
 ] as const;
 
@@ -164,7 +164,7 @@ export const WalletPage = () => {
                 }}
                 className="flex flex-col items-center gap-2 rounded-[var(--r-control)] border border-[var(--color-hairline)] bg-[var(--color-surface)] px-2 py-4 text-xs font-medium shadow-[var(--shadow-card)] hover:bg-[var(--color-surface-sunken)]"
               >
-                <action.icon aria-hidden="true" className="size-5 text-[var(--color-accent)]" strokeWidth={1.9} />
+                <action.icon aria-hidden="true" className="size-5 text-[var(--color-accent)]" />
                 {action.label}
               </button>
             ))}

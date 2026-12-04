@@ -1,4 +1,5 @@
-import { ArrowRight, Globe2, HandCoins, Landmark, Users } from 'lucide-react';
+import { ArrowRight, Bank, GlobeHemisphereWest, HandCoins, Users } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useAuthStore } from '@/app/stores/authStore';
@@ -9,19 +10,19 @@ import { formatGgpCompact } from '@/lib/utils/money';
 interface Highlight {
   title: string;
   body: string;
-  icon: typeof Globe2;
+  icon: Icon;
 }
 
 const HIGHLIGHTS: readonly Highlight[] = [
   {
     title: 'Global impact',
     body: 'Member capital reaches community-owned clinics, schools and solar grids across five regions.',
-    icon: Globe2,
+    icon: GlobeHemisphereWest,
   },
   {
     title: 'GGP wallet',
     body: 'Hold, send and convert GGP with a wallet built on integer minor units, so the ledger always balances.',
-    icon: Landmark,
+    icon: Bank,
   },
   {
     title: 'Dividend portfolio',
@@ -79,7 +80,7 @@ export const HomePage = () => {
                 <Button asChild size="lg">
                   <Link to="/dashboard">
                     Open dashboard
-                    <ArrowRight aria-hidden="true" className="size-4" />
+                    <ArrowRight aria-hidden="true" className="size-4" weight="bold" />
                   </Link>
                 </Button>
               ) : (
@@ -142,7 +143,7 @@ export const HomePage = () => {
                 aria-hidden="true"
                 className="grid size-10 place-items-center rounded-[var(--r-control)] bg-[var(--color-surface-sunken)] text-[var(--color-text-primary)]"
               >
-                <highlight.icon className="size-5" strokeWidth={1.8} />
+                <highlight.icon className="size-5" />
               </span>
               <h3 className="font-display text-lg font-semibold">{highlight.title}</h3>
               <p className="text-sm text-[var(--color-text-secondary)]">{highlight.body}</p>
